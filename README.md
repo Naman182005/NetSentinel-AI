@@ -156,9 +156,13 @@ Open http://127.0.0.1:5000. Port and host can be changed with the `NETSENTINEL_P
 - **Live packet capture**: open **PowerShell or VS Code as Administrator**, activate the virtualenv, run `python app.py`, choose *Live capture*, pick the interface, click *Start*. Only metadata is kept. If Npcap or Scapy is missing the app says so and the other modes keep working.
 - **Dataset analysis**: *ML Models -> Dataset Analysis* runs a saved model over a CSV and, when labels exist, compares predictions with them.
 
-## Screenshots
+## Output
 
-Add your own screenshots to `static/images/` after running the app (Dashboard, Live Monitoring, Alerts, Model Performance) and reference them here. None are included because they must come from your own run.
+[Dashboard · NetSentinel AI.pdf](https://github.com/user-attachments/files/35747608/Dashboard.NetSentinel.AI.pdf)
+[Live Monitoring · NetSentinel AI.pdf](https://github.com/user-attachments/files/35747607/Live.Monitoring.NetSentinel.AI.pdf)
+[Alerts Center · NetSentinel AI.pdf](https://github.com/user-attachments/files/35747606/Alerts.Center.NetSentinel.AI.pdf)
+[IP Intelligence · NetSentinel AI.pdf](https://github.com/user-attachments/files/35747605/IP.Intelligence.NetSentinel.AI.pdf)
+
 
 ## Testing
 
