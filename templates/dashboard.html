@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Security Dashboard{% endblock %}
+{% block content %}
+<div class="banner info show" id="idle-banner">No monitoring session is active. Start live capture or demo simulation on the <a href="/monitoring">Live Monitoring</a> page, or analyze a dataset on the <a href="/models">ML Models</a> page.</div>
+
+<div class="grid stats">
+    <div class="card stat"><div class="label">Monitoring status</div><div class="value" id="s-status">Stopped</div><div class="sub" id="s-mode">Idle</div></div>
+    <div class="card stat"><div class="label">Active interface</div><div class="value" id="s-interface" style="font-size:17px">-</div><div class="sub" id="s-session">No session</div></div>
+    <div class="card stat accent"><div class="label">Packets captured</div><div class="value" id="s-packets">0</div><div class="sub" id="s-bytes">0 B</div></div>
+    <div class="card stat"><div class="label">Total flows</div><div class="value" id="s-flows">0</div><div class="sub"><span id="s-active">0</span> active</div></div>
+    <div class="card stat warn"><div class="label">Threats detected</div><div class="value" id="s-threats">0</div><div class="sub">this session</div></div>
+    <div class="card stat critical"><div class="label">Critical alerts</div><div class="value" id="s-critical">0</div><div class="sub"><span id="s-open">0</span> open overall</div></div>
+    <div class="card stat good"><div class="label">Normal traffic</div><div class="value" id="s-normal">0</div><div class="sub">packets</div></div>
+    <div class="card stat critical"><div class="label">Suspicious traffic</div><div class="value" id="s-suspicious">0</div><div class="sub">packets from flagged sources</div></div>
+    <div class="card stat"><div class="label">Packet rate</div><div class="value" id="s-rate">0</div><div class="sub">packets / second</div></div>
+    <div class="card stat"><div class="label">Network throughput</div><div class="value" id="s-throughput">0 B/s</div><div class="sub">last second</div></div>
+    <div class="card stat"><div class="label">Monitoring duration</div><div class="value" id="s-duration">00:00:00</div><div class="sub">pauses excluded</div></div>
+</div>
+
+<div class="grid split">
+    <div class="card">
+        <div class="card-head"><h2>Traffic timeline</h2><span class="hint">packets/s and KB/s, last 2 minutes</span></div>
+        <div class="chart-box"><canvas id="chart-timeline"></canvas></div>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Protocol distribution</h2><span class="hint">by packets</span></div>
+        <div class="chart-box"><canvas id="chart-protocol"></canvas></div>
+    </div>
+</div>
+
+<div class="grid three">
+    <div class="card">
+        <div class="card-head"><h2>Attack distribution</h2><span class="hint" id="attack-hint">alerts by category</span></div>
+        <div class="chart-box short"><canvas id="chart-attacks"></canvas></div>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Top source IPs</h2><span class="hint">by packets</span></div>
+        <div class="chart-box short"><canvas id="chart-sources"></canvas></div>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Top destination ports</h2><span class="hint">by packets</span></div>
+        <div class="chart-box short"><canvas id="chart-ports"></canvas></div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-head"><h2>Recent security alerts</h2><a href="/alerts" class="small">Open alerts center</a></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Time</th><th>Severity</th><th>Category</th><th>Source</th><th>Destination</th><th>Method</th><th class="num">Score</th><th>Status</th></tr></thead>
+            <tbody id="recent-alerts"><tr><td colspan="8" class="empty">Loading...</td></tr></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

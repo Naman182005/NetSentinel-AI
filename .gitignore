@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+logs/*.log*
+trained_models/*.joblib
+datasets/*.csv
+datasets/*.part
+netsentinel.db
+netsentinel.db-wal
+netsentinel.db-shm
+.vscode/

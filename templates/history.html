@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block heading %}Analysis History{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="tabs">
+        <button class="tab active" data-tab="sessions">Monitoring sessions</button>
+        <button class="tab" data-tab="analyses">Dataset analysis and training</button>
+    </div>
+
+    <div id="tab-sessions">
+        <form id="filters" class="filters" onsubmit="return false">
+            <div><label for="f-q">Search</label><input type="search" id="f-q" placeholder="Session #, interface"></div>
+            <div><label for="f-mode">Mode</label><select id="f-mode"><option value="">All</option><option value="live">Live capture</option><option value="demo">Demo simulation</option></select></div>
+            <div><label for="f-status">Status</label><select id="f-status"><option value="">All</option><option value="completed">Completed</option><option value="running">Running</option><option value="interrupted">Interrupted</option></select></div>
+            <div><label for="f-start">Started after</label><input type="datetime-local" id="f-start"></div>
+            <div><label for="f-end">Started before</label><input type="datetime-local" id="f-end"></div>
+            <div class="btn-row"><button class="btn primary" id="apply">Apply</button><button class="btn" id="reset" type="button">Reset</button></div>
+        </form>
+        <div class="card-head">
+            <span class="hint" id="summary"></span>
+            <div class="btn-row">
+                <a class="btn small" href="/api/history/export/sessions">Export sessions CSV</a>
+                <a class="btn small" href="/api/alerts/export">Export all alerts CSV</a>
+                <button class="btn small danger" id="clear-history">Clear history</button>
+            </div>
+        </div>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Session</th><th>Mode</th><th>Interface</th><th>Started</th><th>Duration</th><th>Status</th><th class="num">Packets</th><th class="num">Flows</th><th class="num">Alerts</th></tr></thead>
+            <tbody id="rows"><tr><td colspan="9" class="loading"><span class="spinner"></span></td></tr></tbody>
+        </table></div>
+        <div class="pager" id="pager"></div>
+    </div>
+
+    <div id="tab-analyses" style="display:none">
+        <div class="card-head"><input type="search" id="a-q" placeholder="Search dataset or model" style="max-width:280px"><a class="btn small" href="/api/history/export/analyses">Export CSV</a></div>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Time</th><th>Type</th><th>Dataset</th><th>Model</th><th>Summary</th></tr></thead>
+            <tbody id="a-rows"></tbody>
+        </table></div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="session-modal">
+    <div class="modal">
+        <div class="modal-head"><h2 id="session-title">Session</h2><button class="modal-close" onclick="NS.closeModal('session-modal')">&times;</button></div>
+        <div id="session-body"></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

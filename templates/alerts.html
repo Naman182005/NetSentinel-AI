@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Alerts Center{% endblock %}
+{% block heading %}Security Alerts Center{% endblock %}
+{% block content %}
+<div class="grid stats" id="alert-counts">
+    <div class="card stat"><div class="label">Total alerts</div><div class="value" id="c-total">0</div></div>
+    <div class="card stat warn"><div class="label">Open</div><div class="value" id="c-open">0</div></div>
+    <div class="card stat accent"><div class="label">Acknowledged</div><div class="value" id="c-ack">0</div></div>
+    <div class="card stat good"><div class="label">Resolved</div><div class="value" id="c-resolved">0</div></div>
+    <div class="card stat critical"><div class="label">Critical, unresolved</div><div class="value" id="c-critical">0</div></div>
+</div>
+
+<div class="card">
+    <form id="filters" class="filters" onsubmit="return false">
+        <div><label for="f-q">Search</label><input type="search" id="f-q" placeholder="IP, category, text, #id"></div>
+        <div><label for="f-severity">Severity</label>
+            <select id="f-severity"><option value="">All</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option></select></div>
+        <div><label for="f-status">Status</label>
+            <select id="f-status"><option value="">All</option><option value="open">Open</option><option value="acknowledged">Acknowledged</option><option value="resolved">Resolved</option></select></div>
+        <div><label for="f-category">Category</label><select id="f-category"></select></div>
+        <div><label for="f-method">Detection method</label>
+            <select id="f-method"><option value="">All</option><option>Rule-Based Detection</option><option>ML Detection</option></select></div>
+        <div><label for="f-simulated">Data source</label>
+            <select id="f-simulated"><option value="">All</option><option value="0">Live capture</option><option value="1">Demo simulation</option></select></div>
+        <div><label for="f-since">Time range</label>
+            <select id="f-since"><option value="">All time</option><option value="15">Last 15 minutes</option><option value="60">Last hour</option><option value="1440">Last 24 hours</option><option value="10080">Last 7 days</option></select></div>
+        <div><label for="f-start">From</label><input type="datetime-local" id="f-start"></div>
+        <div><label for="f-end">To</label><input type="datetime-local" id="f-end"></div>
+        <div class="btn-row"><button class="btn primary" id="apply">Apply</button><button class="btn" id="reset" type="button">Reset</button></div>
+    </form>
+    <div class="card-head"><span class="hint" id="summary"></span><a class="btn small" id="export" href="#">Export CSV</a></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr>
+                <th>ID</th><th class="sortable" data-sort="ts">Time</th><th class="sortable" data-sort="severity">Severity</th>
+                <th class="sortable" data-sort="category">Category</th><th class="sortable" data-sort="src_ip">Source</th><th>Destination</th>
+                <th>Method</th><th class="num sortable" data-sort="score">Score</th><th class="sortable" data-sort="status">Status</th>
+            </tr></thead>
+            <tbody id="rows"><tr><td colspan="9" class="loading"><span class="spinner"></span></td></tr></tbody>
+        </table>
+    </div>
+    <div class="pager" id="pager"></div>
+</div>
+
+<div class="modal-backdrop" id="alert-modal">
+    <div class="modal">
+        <div class="modal-head"><h2 id="alert-title">Alert</h2><button class="modal-close" onclick="NS.closeModal('alert-modal')">&times;</button></div>
+        <div id="alert-body"></div>
+        <div class="btn-row" style="margin-top:16px" id="alert-actions">
+            <button class="btn" id="btn-ack">Acknowledge</button>
+            <button class="btn success" id="btn-resolve">Resolve</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block heading %}Settings{% endblock %}
+{% block content %}
+<div class="banner info show">Changes are validated, saved to the local database and applied to a running session immediately. Flow timeouts apply to newly created flows.</div>
+<form id="settings-form" onsubmit="return false">
+    <div id="groups"><div class="loading"><span class="spinner"></span></div></div>
+    <div class="btn-row" style="margin-top:16px">
+        <button class="btn primary" id="save">Save settings</button>
+        <button class="btn" id="reset" type="button">Restore defaults</button>
+    </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

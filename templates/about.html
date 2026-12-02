@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block heading %}About NetSentinel AI{% endblock %}
+{% block content %}
+<div class="grid two">
+    <div class="card">
+        <h2 style="margin-bottom:10px">What it is</h2>
+        <p>NetSentinel AI is a defensive network monitoring project. It watches traffic metadata, groups packets into flows, checks them against configurable rules and an optional machine learning model, scores each finding from 0 to 100, and shows the result on this dashboard.</p>
+        <p class="muted">It is meant for networks you own or are authorized to monitor. It never reads packet payloads and takes no automatic action against any host.</p>
+        <h2 style="margin:18px 0 10px">Data sources</h2>
+        <ul class="list-plain">
+            <li><span><strong>Dataset analysis</strong></span><span class="muted">Upload a CSV, train models, score the file offline</span></li>
+            <li><span><strong>Live capture</strong></span><span class="muted">Real packet metadata through Scapy and Npcap</span></li>
+            <li><span><strong>Demo simulation</strong></span><span class="muted">Labelled synthetic traffic, never real</span></li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2 style="margin-bottom:10px">Pipeline</h2>
+        <p class="mono">Interface → Packet capture → Parsing → Flow aggregation → Feature extraction → Detection (rules + ML) → Threat scoring → Alerts → Dashboard</p>
+        <h2 style="margin:18px 0 10px">Detection sources</h2>
+        <ul class="list-plain">
+            <li><span><strong>Rule-Based Detection</strong></span><span class="muted">Thresholds on observed behaviour</span></li>
+            <li><span><strong>ML Detection</strong></span><span class="muted">Only with a compatible, active model</span></li>
+            <li><span><strong>Demo Simulation</strong></span><span class="muted">Badge on anything produced by the simulator</span></li>
+        </ul>
+        <h2 style="margin:18px 0 10px">Severity levels</h2>
+        <p><span class="badge LOW">LOW</span> below 25 &nbsp; <span class="badge MEDIUM">MEDIUM</span> 25 to 49 &nbsp; <span class="badge HIGH">HIGH</span> 50 to 74 &nbsp; <span class="badge CRITICAL">CRITICAL</span> 75 and above</p>
+        <p class="small muted">These defaults can be changed on the Settings page.</p>
+    </div>
+</div>
+{% endblock %}

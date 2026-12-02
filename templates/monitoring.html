@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Live Monitoring{% endblock %}
+{% block heading %}Live Monitoring{% endblock %}
+{% block content %}
+<div class="banner warn show" id="capture-banner" style="display:none"></div>
+
+<div class="grid split">
+    <div class="card">
+        <div class="card-head"><h2>Capture controls</h2><span class="hint">Only monitor networks you own or are authorized to monitor</span></div>
+        <div class="form-grid" style="margin-bottom:14px">
+            <div>
+                <label for="mode">Mode</label>
+                <select id="mode">
+                    <option value="demo">Demo simulation (simulated traffic)</option>
+                    <option value="live">Live packet capture (real traffic)</option>
+                </select>
+                <div class="field-help" id="mode-help"></div>
+            </div>
+            <div id="interface-field">
+                <label for="interface">Network interface</label>
+                <select id="interface"></select>
+                <div class="field-help" id="interface-help"></div>
+            </div>
+        </div>
+        <div class="btn-row">
+            <button class="btn success" id="btn-start">Start monitoring</button>
+            <button class="btn" id="btn-pause">Pause</button>
+            <button class="btn" id="btn-resume">Resume</button>
+            <button class="btn danger" id="btn-stop">Stop</button>
+            <button class="btn" id="btn-clear" title="Clears the on-screen session. Saved alerts and history are kept.">Clear session</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Display and alerts</h2></div>
+        <div style="display:grid;gap:12px">
+            <label class="check"><input type="checkbox" id="auto-refresh"> Auto-refresh dashboard data</label>
+            <label class="check"><input type="checkbox" id="alert-sound"> Play a sound for new alerts</label>
+            <div>
+                <label for="sound-min">Sound minimum severity</label>
+                <select id="sound-min"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select>
+            </div>
+            <div class="field-help">Thresholds, flow timeouts and severity levels are on the <a href="/settings">Settings</a> page.</div>
+        </div>
+    </div>
+</div>
+
+<div class="grid two">
+    <div class="card">
+        <div class="card-head"><h2>Session status</h2></div>
+        <dl class="kv" id="status-kv"></dl>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Detection rules</h2><span class="hint">Applied immediately</span></div>
+        <div id="rules" style="display:grid;gap:9px"></div>
+        <div style="margin-top:14px"><h3>ML detection</h3><p class="small muted" id="ml-status" style="margin-top:6px"></p></div>
+    </div>
+</div>
+
+<div class="grid split">
+    <div class="card">
+        <div class="card-head"><h2>Live packet feed</h2><span class="hint">metadata only, no payloads</span></div>
+        <div class="table-wrap" style="max-height:420px;overflow-y:auto">
+            <table>
+                <thead><tr><th>Time</th><th>Source</th><th>Destination</th><th>Proto</th><th class="num">Size</th><th>Flags</th><th>Origin</th></tr></thead>
+                <tbody id="feed"><tr><td colspan="7" class="empty">Start monitoring to see packets.</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Largest active flows</h2></div>
+        <div class="table-wrap" style="max-height:420px;overflow-y:auto">
+            <table>
+                <thead><tr><th>Flow</th><th class="num">Packets</th><th class="num">Bytes</th></tr></thead>
+                <tbody id="flows"><tr><td colspan="3" class="empty">No active flows.</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>{% endblock %}

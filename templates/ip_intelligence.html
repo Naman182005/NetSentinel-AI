@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}IP Intelligence{% endblock %}
+{% block heading %}IP Intelligence{% endblock %}
+{% block content %}
+<div class="banner info show">All figures come from traffic recorded locally by NetSentinel. No address is ever sent to an outside service.</div>
+<div class="grid split">
+    <div class="card">
+        <form id="ip-form" class="btn-row" onsubmit="return false" style="align-items:end">
+            <div style="flex:1;min-width:200px"><label for="ip-input">IP address</label><input type="text" id="ip-input" placeholder="e.g. 198.51.100.23" autocomplete="off"></div>
+            <button class="btn primary" id="ip-go">Analyze</button>
+        </form>
+        <div id="ip-result" style="margin-top:16px"><p class="empty">Enter an address or pick one from the busiest hosts.</p></div>
+    </div>
+    <div class="card">
+        <div class="card-head"><h2>Busiest hosts</h2><span class="hint">last 24 hours</span></div>
+        <div class="table-wrap" style="max-height:480px;overflow-y:auto">
+            <table><thead><tr><th>IP</th><th class="num">Packets</th><th class="num">Bytes</th></tr></thead><tbody id="top-ips"><tr><td colspan="3" class="empty">Loading...</td></tr></tbody></table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/ip.js') }}"></script>{% endblock %}

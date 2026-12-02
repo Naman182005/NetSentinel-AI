@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}ML Models{% endblock %}
+{% block heading %}Machine Learning Models{% endblock %}
+{% block content %}
+<div class="tabs">
+    <button class="tab active" data-tab="train">Datasets &amp; Training</button>
+    <button class="tab" data-tab="performance">Model Performance</button>
+    <button class="tab" data-tab="analyze">Dataset Analysis</button>
+</div>
+
+<div id="tab-train">
+    <div class="grid split">
+        <div class="card">
+            <div class="card-head"><h2>1. Choose a dataset</h2><span class="hint">CICIDS2017, NSL-KDD or any labelled CSV</span></div>
+            <div class="btn-row" style="margin-bottom:12px">
+                <input type="file" id="upload-file" accept=".csv" style="display:none">
+                <button class="btn primary" id="upload-btn">Upload CSV</button>
+                <button class="btn" id="synthetic-btn">Create synthetic demo dataset</button>
+            </div>
+            <label for="dataset-select">Available datasets</label>
+            <select id="dataset-select"></select>
+            <p class="field-help" id="dataset-note"></p>
+        </div>
+        <div class="card">
+            <div class="card-head"><h2>About the data</h2></div>
+            <p class="small muted">Files placed in the <code>datasets</code> folder appear here automatically. Uploads are limited to CSV files and are checked before they are kept.</p>
+            <p class="small muted">Datasets named <code>SYNTHETIC_*</code> are generated demo data. Models trained on them are labelled synthetic and are never used on real captured traffic.</p>
+        </div>
+    </div>
+
+    <div class="card" id="profile-card" style="display:none">
+        <div class="card-head"><h2>2. Inspect and configure</h2><span class="hint" id="profile-summary"></span></div>
+        <div id="synthetic-banner" class="banner warn" style="display:none">This is synthetic demo data. Results describe how the models handle generated patterns, not real network attacks.</div>
+        <div class="grid stats" id="label-stats"></div>
+        <div class="table-wrap" style="max-height:240px;overflow:auto;margin-bottom:16px"><table><thead id="preview-head"></thead><tbody id="preview-body"></tbody></table></div>
+
+        <div class="form-grid">
+            <div><label for="label-select">Target label column</label><select id="label-select"></select></div>
+            <div><label for="test-size">Test split</label><input type="number" id="test-size" value="0.2" min="0.05" max="0.5" step="0.05"></div>
+            <div><label for="max-rows">Row limit for training</label><input type="number" id="max-rows" value="200000" min="1000" max="2000000" step="1000"><div class="field-help">Large files are sampled with the class mix preserved.</div></div>
+            <div><label for="k-best">Keep best K features (optional)</label><input type="number" id="k-best" min="1" max="500" placeholder="All selected"></div>
+        </div>
+        <div class="form-grid" style="margin-top:14px">
+            <div>
+                <label>Algorithms</label>
+                <label class="check"><input type="checkbox" name="algo" value="random_forest" checked> Random Forest</label>
+                <label class="check"><input type="checkbox" name="algo" value="decision_tree" checked> Decision Tree</label>
+                <label class="check"><input type="checkbox" name="algo" value="logistic_regression" checked> Logistic Regression</label>
+                <label class="check"><input type="checkbox" name="algo" value="gradient_boosting"> Gradient Boosting <span class="muted small">(slower)</span></label>
+            </div>
+            <div>
+                <label>Options</label>
+                <label class="check"><input type="checkbox" id="opt-binary"> Benign vs attack only</label>
+                <label class="check"><input type="checkbox" id="opt-live"> Use live flow features only</label>
+                <label class="check"><input type="checkbox" id="opt-save" checked> Save models after training</label>
+                <div class="field-help" id="live-help"></div>
+            </div>
+        </div>
+
+        <div class="card-head" style="margin-top:18px"><h3>Features</h3>
+            <span class="btn-row"><button class="btn small" id="features-all">Select all</button><button class="btn small" id="features-none">Clear</button><span class="hint" id="feature-count"></span></span>
+        </div>
+        <div class="table-wrap" style="max-height:300px;overflow:auto"><table><thead><tr><th></th><th>Column</th><th>Type</th><th class="num">Unique</th><th class="num">Missing</th></tr></thead><tbody id="feature-rows"></tbody></table></div>
+
+        <div class="btn-row" style="margin-top:16px"><button class="btn primary" id="train-btn">Start training</button><span class="hint" id="train-hint"></span></div>
+    </div>
+
+    <div class="card" id="job-card" style="display:none">
+        <div class="card-head"><h2>3. Training status</h2><span id="job-badge"></span></div>
+        <div class="progress"><div id="job-bar" style="width:5%"></div></div>
+        <pre id="job-log" class="mono" style="margin:12px 0 0;max-height:180px;overflow:auto;color:var(--muted);white-space:pre-wrap"></pre>
+        <div id="job-results" style="margin-top:12px"></div>
+    </div>
+</div>
+
+<div id="tab-performance" style="display:none">
+    <div class="card">
+        <div class="card-head"><h2>Saved models</h2><span class="hint" id="models-hint"></span></div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Algorithm</th><th>Dataset</th><th>Trained</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Bal. acc.</th><th>Live use</th></tr></thead>
+                <tbody id="model-rows"><tr><td colspan="9" class="loading"><span class="spinner"></span></td></tr></tbody>
+            </table>
+        </div>
+        <p class="field-help">Precision, recall and F1 are macro averages across classes, so rare attack classes count as much as normal traffic.</p>
+    </div>
+    <div class="grid two" id="compare-grid" style="display:none">
+        <div class="card"><div class="card-head"><h2>Model comparison</h2><span class="hint" id="compare-hint"></span></div><div class="chart-box"><canvas id="compare-chart"></canvas></div></div>
+        <div class="card"><div class="card-head"><h2>Training time (seconds)</h2></div><div class="chart-box"><canvas id="time-chart"></canvas></div></div>
+    </div>
+    <div class="card" id="detail-card" style="display:none"></div>
+</div>
+
+<div id="tab-analyze" style="display:none">
+    <div class="card">
+        <div class="card-head"><h2>Analyze a dataset with a saved model</h2><span class="hint">Mode A: dataset analysis</span></div>
+        <div class="form-grid">
+            <div><label for="an-dataset">Dataset</label><select id="an-dataset"></select></div>
+            <div><label for="an-model">Model</label><select id="an-model"></select></div>
+            <div><label for="an-rows">Row limit</label><input type="number" id="an-rows" value="100000" min="100" max="1000000" step="1000"></div>
+        </div>
+        <div class="btn-row" style="margin-top:14px"><button class="btn primary" id="an-run">Run analysis</button><span class="hint" id="an-hint"></span></div>
+    </div>
+    <div id="an-result"></div>
+</div>
+
+<div class="modal-backdrop" id="confirm-modal">
+    <div class="modal" style="width:min(460px,100%)">
+        <div class="modal-head"><h2>Delete model</h2><button class="modal-close" onclick="NS.closeModal('confirm-modal')">&times;</button></div>
+        <p id="confirm-text"></p>
+        <div class="btn-row"><button class="btn danger" id="confirm-yes">Delete</button><button class="btn" onclick="NS.closeModal('confirm-modal')">Cancel</button></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/models.js') }}"></script>{% endblock %}
