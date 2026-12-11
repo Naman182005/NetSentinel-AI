@@ -207,6 +207,10 @@ Packet and flow analysis, TCP flag behaviour, building a leakage-free scikit-lea
 - **How do you prevent SQL injection / path traversal?** Parameterised queries; `secure_filename`, basename-only dataset names and a real-path check against the dataset folder.
 - **What would you improve?** See Future improvements.
 
+## System Architecture & Block Diagram
+
+![NetSentinel AI Architecture](docs/architecture.png)
+
 ## Resume description
 
 **NetSentinel AI** - Built a Flask-based network intrusion detection system that captures packet metadata with Scapy, aggregates flows, and detects scans, SYN floods and DNS anomalies with configurable rules plus scikit-learn models (Random Forest, Decision Tree, Logistic Regression, Gradient Boosting) trained on CICIDS2017 / NSL-KDD. Implemented explainable 0-100 threat scoring, a real-time SOC dashboard (Socket.IO, Chart.js), SQLite persistence, and a pytest suite.
