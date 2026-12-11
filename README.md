@@ -225,3 +225,11 @@ Packet and flow analysis, TCP flag behaviour, building a leakage-free scikit-lea
 ## Ethical use
 
 Monitor only networks and systems you own or are authorised to monitor. The tool performs no scanning, exploitation, payload capture or automated blocking.
+
+## System Architecture & Block Diagram
+
+![NetSentinel AI Architecture](docs/architecture.png)
+
+## System Architecture & Block Diagram
+
+![NetSentinel AI Architecture](docs/architecture.webp)
